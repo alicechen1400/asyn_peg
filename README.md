@@ -22,12 +22,19 @@ Then, use the analysis scripts in the folder to examine various structural prope
 e.g. `python calc_rg.py --top asyn.psf --traj a_syn.dcd --out rg.dat`
 
 ## a-Syn Dimers
-Use Packmol to pack 2 a-Syn units into a 15nmx15nmx15nm box (produces `2asyn15nmbox_orig.pdb`) and generate the psf file for the system using Hyresbuilder genpsf. Use the `run_dimer.py` script to run the simulation for this system for 1 μs. Perform all the analysis performed on the a-Syn monomer, and cluster analysis: e.g. `python cluster_centering_density_detail.py --top 2asyn15nmbox_orig.psf --traj 2asyn15nmbox_epsilon1.10.dcd --o_dat cluster_general_e1.10 --output-size-dist cluster_detail_e1.10`
+Use Packmol to pack 2 a-Syn units into a 15nmx15nmx15nm box (produces `2asyn15nmbox_orig.pdb`) and generate the psf file for the system using Hyresbuilder genpsf. Use the `run_dimer.py` script to run the simulation for this system for 1 μs. 
+
+Perform all the analysis performed on the a-Syn monomer, and cluster analysis: e.g. `python cluster_centering_density_detail.py --top 2asyn15nmbox_orig.psf --traj 2asyn15nmbox_epsilon1.10.dcd --o_dat cluster_general_e1.10 --output-size-dist cluster_detail_e1.10`
 
 The dissociation constant is calculated directly from the population ratio of monomers and dimers.
 
 ## a-Syn Phase Separation
-Scale up the vdW interactions by downloading and replacing the parameter file with `param_hyres_mix_epsilon1.40.inp`
+Scale up the vdW interactions by downloading and replacing the parameter file with `param_hyres_mix_epsilon1.40.inp`.
+
+Pack 100 copies of a-Syn into a 69nmx69nmx69nm box using Packmol. Then, use `run.py` to simulate the system for 8 μs: e.g. `run_l40s_e140.slurm` (note that in this slurm script, `run4us.py` is just a version of `run.py` that simulates 4μs).
+
+Use the analysis scripts in the folder to examine various structural properties such as secondary structure, global Rg, and residue contact maps. Pull out top 100 contacts for examination: e.g. `Plot_Contact.ipynb`
+
 
 
 Alice R. Chen, Deerfield Academy
