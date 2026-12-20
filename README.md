@@ -38,3 +38,4 @@ Use the analysis scripts in the folder to examine various structural properties 
 
 
 Alice R. Chen, Deerfield Academy
+Under the guidance of Dr. Shanlong Li, UMass Amherst
